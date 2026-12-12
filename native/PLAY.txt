@@ -3,11 +3,11 @@
 
 압축을 먼저 풀고 운영체제에 맞는 게임을 실행하세요.
 Windows x64  — OrcInc.exe
-macOS        — 오크 주식회사.app (Apple Silicon 및 Intel)
+macOS        — OrcInc.app (Apple Silicon 및 Intel)
 Linux x64    — OrcInc.x86_64
 
 데스크톱용 오프라인 싱글 플레이 게임입니다. Godot 설치나 브라우저, 계정이 필요 없습니다.
-Windows 빌드는 개발자 서명이 없고 macOS 빌드는 임시 서명만 적용되어 공증되지 않았습니다.
+Windows 빌드는 개발자 서명이 없습니다. macOS 빌드의 서명과 공증 상태는 배포 페이지에서 확인하세요.
 
 시작하기
 --------

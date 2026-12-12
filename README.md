@@ -9,10 +9,16 @@
 | 운영체제 | 다운로드 | 실행 파일 |
 | --- | --- | --- |
 | Windows x64 | [Windows ZIP](downloads/OrcInc-Windows-x64.zip) | `OrcInc.exe` |
-| macOS Apple Silicon 및 Intel | [macOS ZIP](downloads/OrcInc-macOS.zip) | `오크 주식회사.app` |
+| macOS Apple Silicon 및 Intel | [macOS 2.0.1 ZIP](downloads/OrcInc-macOS.zip) | `OrcInc.app` |
 | Linux x64 | [Linux 압축 파일](downloads/OrcInc-Linux-x64.tar.gz) | `OrcInc.x86_64` |
 
-Windows 배포본은 미서명이고 macOS 배포본은 임시 서명 상태이며 공증되지 않았습니다.
+### macOS 2.0.1
+
+새 ZIP을 별도 폴더에 풀고 `OrcInc.app`을 응용 프로그램 폴더에 복사하세요. 기존 저장 경로는 유지됩니다. 이전 버전의 앱 이름은 `오크 주식회사.app`입니다.
+
+2.0.1은 서명에 쓰이는 실행 파일과 데이터 경로를 영문으로 통일하고 앱 구성 후 두 아키텍처에 각각 단일 SHA-256 CodeDirectory를 생성합니다. 이 배포본은 임시 서명이며 Apple Developer ID 서명과 공증을 받지 않았습니다. macOS가 인터넷에서 내려받은 앱의 실행을 제한할 수 있습니다. 이 경우 [공식 Godot](https://godotengine.org/download/macos/) 4.7.2에서 [2.0 게임 소스](downloads/OrcInc-2.0-Source.zip)를 풀고 `project.godot`을 가져온 다음 프로젝트 실행 버튼을 누르면 같은 게임을 플레이할 수 있습니다.
+
+Windows 배포본은 미서명입니다.
 
 [게임 플레이 영상](downloads/OrcInc-Gameplay.mp4) · [영상 ZIP](downloads/OrcInc-Gameplay.zip) · [2.0 소스 ZIP](downloads/OrcInc-2.0-Source.zip) · [전체 다운로드](downloads/) · [SHA-256 검증값](downloads/SHA256SUMS)
 
@@ -42,8 +48,12 @@ godot
 mkdir -p dist/native
 godot --headless --export-release Windows dist/native/OrcInc.exe
 godot --headless --export-release Linux dist/native/OrcInc.x86_64
-godot --headless --export-release macOS dist/native/OrcInc-macOS.zip
+python3 tools/build_macos.py
 ```
+
+macOS 프리셋은 **서명 전** 번들을 생성합니다. 최종 배포 파일은 반드시 `tools/build_macos.py`로 생성하세요. 이 스크립트는 macOS에서 시스템 codesign을, Linux에서 PATH에 설치된 rcodesign 0.29.0을 사용합니다. macOS에서 정식 배포하려면 키체인에 등록한 Developer ID Application 인증서 이름을 `APPLE_SIGN_IDENTITY`에, notarytool 키체인 프로필 이름을 `NOTARY_PROFILE`에 설정하세요. 두 항목을 함께 설정하면 서명 후 Apple 공증, 티켓 첨부, Gatekeeper 검증까지 통과해야 배포 파일이 교체됩니다. 설정하지 않으면 개발용 임시 서명으로 빌드합니다.
+
+`python3 tests/verify_macos.py`는 번들의 실행 권한, 리소스와 두 CPU용 코드 페이지의 해시를 검사합니다. 인증서 신뢰와 공증 여부는 별도로 확인해야 합니다. Mac에서는 압축을 푼 위치에서 `codesign --verify --strict --all-architectures --verbose=2 OrcInc.app`으로 확인할 수 있습니다.
 
 배포 시 native/PLAY.txt, native/GODOT*.txt, native/media/OFL.txt를 함께 제공합니다.
 
