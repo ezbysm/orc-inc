@@ -2,6 +2,22 @@
 
 에르덴 대륙의 인간 상인이 가상의 왕립 거래소에 투자하여 군단을 키우고 아홉 영지를 통일하는 한국어 실시간 전투 전략 게임입니다. 데스크톱판은 Godot 4.7.2로 실행합니다. 실행과 조작은 [플레이 안내](native/PLAY.txt)를 참고하세요.
 
+## 다운로드
+
+운영체제에 맞는 파일을 선택하고 GitHub 파일 화면에서 **Download raw file**을 누르세요. 압축을 풀면 게임을 바로 실행할 수 있습니다.
+
+| 운영체제 | 다운로드 | 실행 파일 |
+| --- | --- | --- |
+| Windows x64 | [Windows ZIP](downloads/OrcInc-Windows-x64.zip) | `OrcInc.exe` |
+| macOS Apple Silicon 및 Intel | [macOS ZIP](downloads/OrcInc-macOS.zip) | `오크 주식회사.app` |
+| Linux x64 | [Linux 압축 파일](downloads/OrcInc-Linux-x64.tar.gz) | `OrcInc.x86_64` |
+
+Windows 배포본은 미서명이고 macOS 배포본은 임시 서명 상태이며 공증되지 않았습니다.
+
+[게임 플레이 영상](downloads/OrcInc-Gameplay.mp4) · [영상 ZIP](downloads/OrcInc-Gameplay.zip) · [2.0 소스 ZIP](downloads/OrcInc-2.0-Source.zip) · [전체 다운로드](downloads/) · [SHA-256 검증값](downloads/SHA256SUMS)
+
+![오크 주식회사 실시간 전투](downloads/OrcInc-Battle.jpg)
+
 ## 데스크톱 개발
 
 루트의 `project.godot`을 Godot에서 열거나 루트에서 다음 순서로 실행하세요.
