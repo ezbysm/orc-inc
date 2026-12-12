@@ -18,7 +18,7 @@ jobs:
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -34,3 +34,11 @@ jobs:
           codesign --verify --strict --all-architectures --verbose=3 "$app"
           "$app/Contents/MacOS/OrcInc" --headless --fixed-fps 30 --quit-after 1400 -- --demo | tee "$RUNNER_TEMP/play.log"
           grep 'DEMO COMPLETE:' "$RUNNER_TEMP/play.log"
+      - name: Run the graphical demo through the first conquest
+        run: |
+          set -euo pipefail
+          bin="$RUNNER_TEMP/orc/OrcInc.app/Contents/MacOS/OrcInc"
+          "$bin" --audio-driver Dummy --fixed-fps 30 --quit-after 1400 -- --demo 2>&1 | tee "$RUNNER_TEMP/gui.log"
+          grep -E 'OpenGL API|OpenGL ES|Metal API' "$RUNNER_TEMP/gui.log"
+          grep -E 'DEMO COMPLETE:.* 0$' "$RUNNER_TEMP/gui.log"
+          if grep -q 'SCRIPT ERROR:' "$RUNNER_TEMP/gui.log"; then exit 1; fi
