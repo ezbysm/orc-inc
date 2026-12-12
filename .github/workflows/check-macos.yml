@@ -1,0 +1,36 @@
+name: macOS game verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - downloads/OrcInc-macOS.zip
+      - .github/workflows/check-macos.yml
+
+permissions:
+  contents: read
+jobs:
+  smoke-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            downloads
+      - name: Verify the archive, all code signatures, and launch a game
+        working-directory: downloads
+        run: |
+          set -euo pipefail
+          uname -m
+          grep '  OrcInc-macOS.zip$' SHA256SUMS | shasum -a 256 -c -
+          ditto -x -k OrcInc-macOS.zip "$RUNNER_TEMP/orc"
+          app="$RUNNER_TEMP/orc/OrcInc.app"
+          codesign --verify --strict --all-architectures --verbose=3 "$app"
+          "$app/Contents/MacOS/OrcInc" --headless --fixed-fps 30 --quit-after 1400 -- --demo | tee "$RUNNER_TEMP/play.log"
+          grep 'DEMO COMPLETE:' "$RUNNER_TEMP/play.log"
