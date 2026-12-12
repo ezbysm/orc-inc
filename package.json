@@ -1,0 +1,11 @@
+{
+  "name": "orc-inc",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node serve.js",
+    "test": "node --test tests/game.test.js",
+    "build": "node build.js",
+    "smoke": "python3 tests/smoke.py"
+  }
+}
