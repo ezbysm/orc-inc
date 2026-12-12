@@ -1,8 +1,40 @@
-# 오크 주식회사
+# 오크 주식회사 2.0
 
-황금 평원의 인간 상인이 왕립 거래소에 투자해 군단을 키우고 에르덴 대륙의 아홉 영지를 통일하는 한국어 싱글 플레이 전략 게임입니다. 모든 기업과 자산은 게임 속 가상의 대상이며 시세도 게임 안에서 계산합니다.
+에르덴 대륙의 인간 상인이 가상의 왕립 거래소에 투자하여 군단을 키우고 아홉 영지를 통일하는 한국어 실시간 전투 전략 게임입니다. 데스크톱판은 Godot 4.7.2로 실행합니다. 실행과 조작은 [플레이 안내](native/PLAY.txt)를 참고하세요.
 
-## 플레이
+## 데스크톱 개발
+
+루트의 `project.godot`을 Godot에서 열거나 루트에서 다음 순서로 실행하세요.
+
+```sh
+godot --headless --import
+godot --headless --script tests/native_test.gd
+godot
+```
+
+`godot -- --demo`는 독립 테스트 슬롯에서 로고, 거래, 모집, 진군, 전투, 점령까지 재생하고 종료합니다. 일반 플레이와 데모의 저장 파일은 각각 `user://campaign.dat`와 `user://test-campaign.dat`입니다. 녹화에는 `godot --write-movie /tmp/orc.avi --fixed-fps 30 -- --demo`를 사용합니다.
+
+- `native/campaign.gd`는 거래, 부대, 영지, 저장을 관리합니다. `native/data.json`은 기존 게임의 초기 데이터와 시세를 가져온 독립 데이터입니다.
+- `native/battle.gd`는 대열 이동, 병사별 동작, 피격, 투사체와 카메라를 처리합니다. 큰 군단은 대표 병사로 축소해 그리며 전체 전투력은 모든 병력을 반영합니다.
+- `native/main.gd`는 타이틀, 본영, 지도, 전투 명령과 사운드를 관리합니다. `art/`와 `native/media/`의 일러스트 및 스프라이트는 이 게임을 위해 생성했습니다.
+
+## 데스크톱 배포
+
+같은 버전의 공식 Godot 내보내기 템플릿을 설치한 뒤 다음 명령을 실행하세요. macOS 빌드는 임시 서명이며 Apple 공증을 받지 않았습니다. Windows 빌드는 미서명입니다.
+
+```sh
+mkdir -p dist/native
+godot --headless --export-release Windows dist/native/OrcInc.exe
+godot --headless --export-release Linux dist/native/OrcInc.x86_64
+godot --headless --export-release macOS dist/native/OrcInc-macOS.zip
+```
+
+배포 시 native/PLAY.txt, native/GODOT*.txt, native/media/OFL.txt를 함께 제공합니다.
+
+## 이전 브라우저 버전 1.0
+
+다음 내용은 이전 턴제 버전에만 해당합니다. 두 버전의 저장 정보는 호환되지 않습니다.
+
 
 빌드한 `orc-inc.html`을 최신 데스크톱 브라우저에서 여세요. 이미지와 스크립트가 모두 들어 있어 인터넷 연결이나 계정이 필요 없습니다. 진행 상황은 브라우저의 로컬 저장소에 기록합니다. 파일을 옮기거나 브라우저를 바꾸면 저장 기록이 이어지지 않을 수 있습니다. 브라우저가 파일 저장소를 제한하면 아래의 개발 서버에서 플레이하세요.
 
@@ -11,7 +43,7 @@
 3. 본영의 **군단 현황**에서 오크 전사, 엘프 궁수, 인간 마법사를 모집합니다. **상단 장부**에서 보유 자산과 일일 수지를 확인하세요.
 4. **세계 지도**에서 붉은 영지를 선택하고 출정합니다. 적의 태세에 맞는 금빛 명령을 고르면 치명타가 발생합니다. 승리하면 전리품과 영지 수입을 얻고 해당 보급 계약 기업의 다음 날 등락률에 8%p가 더해집니다.
 
-## 개발 및 배포
+### 브라우저 개발 및 배포
 
 이 저장소 루트에서 Node.js 22 이상과 npm을 사용합니다. 앱은 외부 패키지 없이 실행됩니다.
 
